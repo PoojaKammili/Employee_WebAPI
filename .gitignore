@@ -1,0 +1,17 @@
+#files
+.vs/
+*.user
+*.suo
+
+#folders
+bin/
+obj/
+Release/
+debug/
+
+#logs and database
+*.log
+*.db
+
+#migrations
+Migrations/
