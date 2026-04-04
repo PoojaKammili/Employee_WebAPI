@@ -23,7 +23,7 @@ builder.Services.AddSwaggerGen();
 
 //authentication
 var jwtsetting = builder.Configuration.GetRequiredSection("Jwt");
-builder.Services.AddAuthentication(options => { options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme; options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme; })
+builder.Services.AddAuthentication(options => { options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme; options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme; })
     .AddJwtBearer(options => { 
         options.TokenValidationParameters = new TokenValidationParameters {
         ValidateIssuer = true,

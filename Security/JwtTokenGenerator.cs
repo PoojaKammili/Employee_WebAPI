@@ -24,12 +24,14 @@ namespace Employee_Management_API.Security
             };
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtsetting["Key"]));
             var credentials = new SigningCredentials(key,SecurityAlgorithms.HmacSha256);
-            var token = new JwtSecurityToken(
+            var token = new JwtSecurityToken
+                (
                 issuer: jwtsetting["Issuer"],
                 audience: jwtsetting["Audience"],
                 claims: claims,
                 expires: DateTime.Now.AddMinutes(Convert.ToDouble(jwtsetting["DurationInMinutes"])),
-                signingCredentials: credentials);
+                signingCredentials: credentials
+                );
            
             return new JwtSecurityTokenHandler().WriteToken(token);
 
